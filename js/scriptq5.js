@@ -71,7 +71,7 @@ $(function () {
         var $keyword = $('#answer5').val();
 
         // 「Answer」を入力でリンクに遷移
-        if ($keyword.toUpperCase() === 'NEWMOON' && $('.q5').hasClass('newmoon')) {
+        if ($keyword.toUpperCase().replace(/\s+/g, "") === 'NEWMOON' && $('.q5').hasClass('newmoon')) {
             window.location.href = 'newmoon.html';
         }
 
@@ -79,7 +79,7 @@ $(function () {
             window.location.href = 'eclipse.html';
         }
 
-                   else if ($keyword.toUpperCase() === 'NEWMOON') {
+                   else if ($keyword.toUpperCase().replace(/\s+/g, "") === 'NEWMOON') {
             alert("問題と答えが一致しません");
         }
                     else if ($keyword.toUpperCase() === 'ECLIPSE'&& localStorage.getItem(KEY8)) {
