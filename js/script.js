@@ -1157,19 +1157,19 @@ document.addEventListener("mousemove", (event) => {
     spot.style.setProperty("--y", `${y}px`);
 });
 
-$(function () {
-    $(".endbox .end-small").click(function () {
-        $(".endbox .end-small").toggle(0);
-        $(".endbox .end-big").delay(500).toggle(500);
-    })
-});
+// $(function () {
+//     $(".endbox .end-small").click(function () {
+//         $(".endbox .end-small").toggle(0);
+//         $(".endbox .end-big").delay(500).toggle(500);
+//     })
+// });
 
-$(function () {
-    $(".endbox .end-big").click(function () {
-        $(".endbox .end-big").toggle(0);
-        $(".endbox .end-small").delay(500).toggle(500);
-    })
-});
+// $(function () {
+//     $(".endbox .end-big").click(function () {
+//         $(".endbox .end-big").toggle(0);
+//         $(".endbox .end-small").delay(500).toggle(500);
+//     })
+// });
 
 
 // ここからチャット欄
