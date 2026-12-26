@@ -878,11 +878,11 @@ $(function () {
         }
 
                     else if ($keyword === 'ハワイ'&& !localStorage.getItem(KEY8)) {
-            alert("答えが違います");
+            alert("どこかの駅を見落としていませんか？");
         }
 
         else {
-            alert("どこかの駅を見落としていませんか？");
+            alert("答えが違います");
         }
 
     });
