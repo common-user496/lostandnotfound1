@@ -2704,8 +2704,8 @@ footer p.q-footer {
     color: #FFFFFF;
     position: relative;
     z-index: 10;
-    width: 480px;
-    aspect-ratio: 4/3;
+    width: 560;
+    height:315;
     margin: 0 auto 30px auto;
     overflow: hidden;
     background-color: #333333;
