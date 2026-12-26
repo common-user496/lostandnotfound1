@@ -917,7 +917,7 @@ $(function () {
         var $keyword = $('#answer3').val();
 
         // 「Answer」を入力でリンクに遷移
-        if ($keyword === '福岡') {
+        if ($keyword === '福岡' || $keyword == '福岡県') {
             window.location.href = 'fukuoka.html';
         }
 
