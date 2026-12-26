@@ -3402,7 +3402,7 @@ footer p.q-footer {
 }
 
 .end-big {
-    display: none;
+    display: block;
     margin: 0 auto;
     width: 300px;
     height: auto;
