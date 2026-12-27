@@ -3388,7 +3388,7 @@ footer p.q-footer {
     padding: 110px 50px 50px 50px;
     position: relative;
     z-index: 0;
-    display: flex;
+    /* display: flex; */
     justify-content: center;
     align-items: center;
     min-height: 1080px;
