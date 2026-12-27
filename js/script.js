@@ -517,7 +517,7 @@ function updateTexte1() {
     } else {
         $(".inte1").text("面白い？");
         $(".incounte1").text("0");
-        $(".indexcounte1").text("Comment:0　Good!:1");
+        $(".indexcounte1").text("Comment:0　Good!:0");
     }
 }
 
