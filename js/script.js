@@ -1023,7 +1023,9 @@ $(function () {
         if ($keyword === 'CHAIR') {
             window.location.href = 'chair.html';
         }
-
+        else if ($keyword === 'ARMCHAIR'&& localStorage.getItem(KEY8)) {
+            window.location.href = 'armchair.html';
+        }
         else if ($keyword === 'ARMCHAIR'&& !localStorage.getItem(KEY8)) {
             alert("その答えはまだ早い");
         }
