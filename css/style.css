@@ -1512,6 +1512,28 @@ img.moon {
     border: #FFFFFF 2px solid;
 }
 
+.textbox1::after {
+    content: '';
+    padding: 20px;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 49%;
+    height: 3px;
+    background: #333333
+}
+
+.textbox1::before {
+    content: '';
+    padding: 20px;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 49%;
+    height: 3px;
+    background: #333333
+}
+
 .notes.alter .textbox1 .text1 {
     text-align: left;
     font-family: "Shippori Mincho", serif;
@@ -1795,6 +1817,17 @@ img.moon {
     left: 32px;
     width: 47%;
     height: 3px;
+    background: #333333
+}
+
+.textbox8::after {
+    content: '';
+    padding: 20px;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 3px;
+    height: 49%;
     background: #333333
 }
 
