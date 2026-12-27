@@ -473,11 +473,7 @@ main {
     margin: 0 10px;
 }
 
-.text1 img {
-    max-height: 480px;
-    max-width: 640px;
-    margin: 10px 0;
-}
+
 
 .mypost .user {
     right: 0;
@@ -492,6 +488,18 @@ main {
 
 .mypost .text1 {
     text-align: right;
+}
+
+.text1 img {
+    max-height: 400px;
+    max-width: 600px;
+    margin: 10px 0;
+}
+
+.text1 img.small {
+    max-height: 300px;
+    max-width: 400px;
+    margin: 10px 0;
 }
 
 .thread2 {
