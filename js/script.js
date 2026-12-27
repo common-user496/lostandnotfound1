@@ -1758,8 +1758,8 @@ $(function () {
     $(".vote1").click(function () {
         $(".survey1").css("margin-bottom", "10px");
         $(".survey1").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll);
-        document.removeEventListener('wheel', noscroll);
+        document.removeEventListener('touchmove', noscroll, { passive: false });
+        document.removeEventListener('wheel', noscroll, { passive: false });
         $(".vote1.true").css("background-color", "#00ff80");
         $(".vote1.true p").prepend('○');
         $(".vote1.false").css("background-color", "#555555");
@@ -1772,8 +1772,8 @@ $(function () {
     $(".vote2").click(function () {
         $(".survey2").css("margin-bottom", "10px");
         $(".survey2").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll);
-        document.removeEventListener('wheel', noscroll);
+        document.removeEventListener('touchmove', noscroll, { passive: false });
+        document.removeEventListener('wheel', noscroll, { passive: false });
         $(".vote2.true").css("background-color", "#00ff80");
         $(".vote2.true p").prepend('○');
         $(".vote2.false").css("background-color", "#555555");
@@ -1786,8 +1786,8 @@ $(function () {
     $(".vote3").click(function () {
         $(".survey3").css("margin-bottom", "10px");
         $(".survey3").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll);
-        document.removeEventListener('wheel', noscroll);
+        document.removeEventListener('touchmove', noscroll, { passive: false });
+        document.removeEventListener('wheel', noscroll, { passive: false });
         $(".vote3.true").css("background-color", "#00ff80");
         $(".vote3.true p").prepend('○');
                 $(".vote3").css('pointer-events', 'none');
@@ -1798,8 +1798,8 @@ $(function () {
     $(".vote4").click(function () {
         $(".survey4").css("margin-bottom", "10px");
         $(".survey4").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll);
-        document.removeEventListener('wheel', noscroll);
+        document.removeEventListener('touchmove', noscroll, { passive: false });
+        document.removeEventListener('wheel', noscroll, { passive: false });
         $(".vote4.true").css("background-color", "#00ff80");
         $(".vote4.true p").prepend('○');
         $(".vote4.false").css("background-color", "#555555");
