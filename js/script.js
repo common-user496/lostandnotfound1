@@ -584,9 +584,9 @@ $(function () {
             $(".result .none").fadeOut(0);
         }
 
-        else if ($keyword == '星野二曹') {
+        else if ($keyword == '星野二槍') {
             $(".result a").attr('href', 'hosino-profile.html');
-            $(".result a p").text('星野二曹｜プロフィール');
+            $(".result a p").text('星野二槍｜プロフィール');
             $(".result a").fadeIn(0);
             $(".result .none").fadeOut(0);
         }
