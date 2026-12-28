@@ -1756,16 +1756,20 @@ $(function () {
 
 $(function () {
     $(".vote1").click(function () {
-        $(".survey1").css("margin-bottom", "10px");
-        $(".survey1").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll, { passive: false });
-        document.removeEventListener('wheel', noscroll, { passive: false });
-        $(".vote1.true").css("background-color", "#00ff80");
-        $(".vote1.true p").prepend('○');
-        $(".vote1.false").css("background-color", "#555555");
-        $(".vote1.false p").prepend('×');
-        $(".vote1").css('pointer-events', 'none');
-    })
+        isScrollLocked = false;
+
+        $(".survey1").css("margin-bottom", "10px").removeClass("lock");
+        $("html, body").removeClass("lock noscroll");
+
+        document.removeEventListener("touchmove", noscroll, { passive: false });
+        document.removeEventListener("wheel", noscroll, { passive: false });
+        window.removeEventListener("touchmove", noscroll, { passive: false });
+        window.removeEventListener("wheel", noscroll, { passive: false });
+
+        $(".vote1.true").css("background-color", "#00ff80").find("p").prepend("○");
+        $(".vote1.false").css("background-color", "#555555").find("p").prepend("×");
+        $(".vote1").css("pointer-events", "none");
+    });
 });
 
 $(function () {
