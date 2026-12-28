@@ -551,15 +551,7 @@ $(function () {
         $('.light').remove();
         $(".result").fadeIn(100);
         // 「サンプル」を検索でリンクを表示
-        if ($keyword.toUpperCase() == 'FJNP001054') {
-            $(".result a").attr('href', 'newspaper1.html');
-            $(".result a p").text('切り抜き記事-0318');
-            $(".result").append('<a href="newspaper1.html" class="append"><p>遺留品リスト</p></a>');
-            $(".result a").fadeIn(0);
-            $(".result .none").fadeOut(0);
-        }
-
-            else if ($keyword == '旧ブログ') {
+        if  ($keyword == '旧ブログ') {
             $(".result a").attr('href', 'archived.html');
             $(".result a p").text('サルベージ記事');
 
