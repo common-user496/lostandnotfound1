@@ -561,7 +561,7 @@ $(function () {
 
                  else if ($keyword == '百年教室からの脱出') {
             $(".result a").attr('href', 'poster.html');
-            $(".result a p").text('サルベージ記事');
+            $(".result a p").text('チラシプレビュー');
 
             $(".result a").fadeIn(0);
             $(".result .none").fadeOut(0);
