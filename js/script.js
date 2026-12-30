@@ -1176,18 +1176,7 @@ $(function () {
     });
 });
 
-function noscroll(e) {
-    e.preventDefault();
-}
 
-$(function () {
-    $(".lock").on("inview", function (event, isInView) {
-        if (isInView) {
-            document.addEventListener('touchmove', noscroll, { passive: false });
-            document.addEventListener('wheel', noscroll, { passive: false });
-        }
-    });
-});
 
 // チャット1
 
@@ -1508,9 +1497,9 @@ $(function () {
         $(".chatbox .thread8").fadeOut(500);
         $(".chatbox .thread9").fadeOut(500);
         $(".chatbox .thread10").fadeOut(500);
-        $(".chatbox .threadA").fadeIn(500);
         $(".select").css("background-color", "#333333");
         $(".select:nth-child(11)").css("background-color", "#0088FF");
+        $(".chatbox .threadA").delay(100).fadeIn(500);
     })
 });
 
@@ -1746,62 +1735,37 @@ $(function () {
 //     });
 // });
 
-$(function () {
-    $(".vote1").click(function () {
-        isScrollLocked = false;
+function noscroll(e) {
+    e.preventDefault();
+}
 
-        $(".survey1").css("margin-bottom", "10px").removeClass("lock");
+$(function () {
+    // 画面に入ったらスクロールロック（.lockがついている要素すべてが対象）
+    $(".lock").on("inview", function (event, isInView) {
+        if (isInView) {
+            document.addEventListener("touchmove", noscroll, { passive: false });
+            document.addEventListener("wheel", noscroll, { passive: false });
+        }
+    });
+
+    // クラス名に "vote" を含む要素（vote1, vote2...）すべてに反応させる
+    $('[class*="vote"]').on("click", function () {
+        // 1. クリックされた要素の親から、クラス名に "survey" を含む要素（survey1, survey2...）を特定
+        const $currentSurvey = $(this).closest('[class*="survey"]');
+
+        // 2. そのアンケート自身のロック解除と監視停止
+        $currentSurvey.css("margin-bottom", "10px").removeClass("lock").off("inview");
         $("html, body").removeClass("lock noscroll");
 
-        document.removeEventListener("touchmove", noscroll, { passive: false });
-        document.removeEventListener("wheel", noscroll, { passive: false });
-        window.removeEventListener("touchmove", noscroll, { passive: false });
-        window.removeEventListener("wheel", noscroll, { passive: false });
+        // 3. スクロールロックを確実に解除
+        document.removeEventListener("touchmove", noscroll, false);
+        document.removeEventListener("wheel", noscroll, false);
 
-        $(".vote1.true").css("background-color", "#00ff80").find("p").prepend("○");
-        $(".vote1.false").css("background-color", "#555555").find("p").prepend("×");
-        $(".vote1").css("pointer-events", "none");
+        // 4. そのアンケート内にある、クラス名に "vote" を含む要素だけ正誤表示＆無効化
+        $currentSurvey.find('[class*="vote"].true').css("background-color", "#00ff80").find("p").prepend("○");
+        $currentSurvey.find('[class*="vote"].false').css("background-color", "#555555").find("p").prepend("×");
+        $currentSurvey.find('[class*="vote"]').css("pointer-events", "none");
     });
-});
-
-$(function () {
-    $(".vote2").click(function () {
-        $(".survey2").css("margin-bottom", "10px");
-        $(".survey2").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll, { passive: false });
-        document.removeEventListener('wheel', noscroll, { passive: false });
-        $(".vote2.true").css("background-color", "#00ff80");
-        $(".vote2.true p").prepend('○');
-        $(".vote2.false").css("background-color", "#555555");
-        $(".vote2.false p").prepend('×');
-                $(".vote2").css('pointer-events', 'none');
-    })
-});
-
-$(function () {
-    $(".vote3").click(function () {
-        $(".survey3").css("margin-bottom", "10px");
-        $(".survey3").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll, { passive: false });
-        document.removeEventListener('wheel', noscroll, { passive: false });
-        $(".vote3.true").css("background-color", "#00ff80");
-        $(".vote3.true p").prepend('○');
-                $(".vote3").css('pointer-events', 'none');
-    })
-});
-
-$(function () {
-    $(".vote4").click(function () {
-        $(".survey4").css("margin-bottom", "10px");
-        $(".survey4").removeClass('lock');
-        document.removeEventListener('touchmove', noscroll, { passive: false });
-        document.removeEventListener('wheel', noscroll, { passive: false });
-        $(".vote4.true").css("background-color", "#00ff80");
-        $(".vote4.true p").prepend('○');
-        $(".vote4.false").css("background-color", "#555555");
-        $(".vote4.false p").prepend('×');
-                $(".vote4").css('pointer-events', 'none');
-    })
 });
 
 $(function () {
