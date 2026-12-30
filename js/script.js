@@ -1497,9 +1497,9 @@ $(function () {
         $(".chatbox .thread8").fadeOut(500);
         $(".chatbox .thread9").fadeOut(500);
         $(".chatbox .thread10").fadeOut(500);
-        $(".chatbox .threadA").fadeIn(500);
         $(".select").css("background-color", "#333333");
         $(".select:nth-child(11)").css("background-color", "#0088FF");
+        $(".chatbox .threadA").delay(100).fadeIn(500);
     })
 });
 
